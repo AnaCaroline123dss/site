@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blah Cafeteria e Sorveteria</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /*
+        ==========================================================
+        ESTILOS CSS: ESTILO DARK, CORES DE CAFÉ E DETALHES
+        ==========================================================
+        */
+
+        :root {
+            --bg-dark: #120e0a;
+            --bg-card: #201711;
+            --text-light: #e4d8c7;
+            --text-muted: #a39587;
+            --accent-primary: #8b5e3c;
+            --accent-secondary: #c99c6b;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+            --transition-speed: 0.4s;
+            --shadow-dark: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        h2.section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            text-transform: capitalize;
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-secondary);
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--text-light);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: 2px solid var(--accent-primary);
+            border-radius: 5px;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: all var(--transition-speed);
+        }
+
+        .button:hover {
+            background-color: transparent;
+            color: var(--accent-primary);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*==================== HEADER E NAVEGAÇÃO ====================*/
+        .main-header {
+            background-color: rgba(18, 14, 10, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 2px 10px var(--shadow-dark);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--text-light);
+            transition: transform var(--transition-speed);
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links a {
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-left: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-secondary);
+        }
+
+        /*==================== HERO SECTION ====================*/
+        .hero-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1550995663-8a391515239a?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(18, 14, 10, 0.75);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 5.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            text-shadow: 0 5px 15px var(--shadow-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+        
+        /*==================== SEÇÕES GERAIS ====================*/
+        .section {
+            padding: 100px 0;
+        }
+
+        /*==================== SOBRE NÓS ====================*/
+        #about {
+            background-color: var(--bg-card);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px var(--shadow-dark);
+            transform: rotate(-3deg);
+            transition: transform var(--transition-speed);
+        }
+        
+        .about-image img:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-secondary);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /*==================== NOSSO MENU ====================*/
+        #menu {
+            background-color: var(--bg-dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-item {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-dark);
+            transition: transform var(--transition-speed);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-item img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--accent-primary);
+        }
+
+        .menu-item h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /*==================== INGREDIENTES ESPECIAIS ====================*/
+        #origin {
+            background-color: var(--bg-card);
+        }
+
+        .origin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .origin-card {
+            background-color: var(--bg-dark);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-dark);
+            transition: transform var(--transition-speed);
+        }
+        
+        .origin-card:hover {
+            transform: scale(1.02);
+        }
+
+        .origin-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .origin-card p {
+            color: var(--text-muted);
+        }
+        
+        /*==================== DEPOIMENTOS ====================*/
+        #testimonials {
+            background-color: var(--bg-dark);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .testimonial-card {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-dark);
+        }
+        
+        .testimonial-card .quote-icon {
+            color: var(--accent-secondary);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .testimonial-author {
+            font-weight: 500;
+            color: var(--accent-primary);
+        }
+
+        .testimonial-author span {
+            font-size: 0.9rem;
+            display: block;
+            color: var(--text-muted);
+        }
+        
+        /*==================== BLOG / ARTIGOS ====================*/
+        #blog {
+            background-color: var(--bg-card);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .blog-post {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-dark);
+            overflow: hidden;
+        }
+        
+        .blog-post img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform var(--transition-speed);
+        }
+
+        .blog-post:hover img {
+            transform: scale(1.1);
+        }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-secondary);
+        }
+
+        .blog-content p {
+            color: var(--text-muted);
+        }
+        
+        /*==================== EQUIPE ====================*/
+        #team {
+            background-color: var(--bg-dark);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            text-align: center;
+        }
+
+        .team-member {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-dark);
+            transition: transform var(--transition-speed);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .team-member h4 {
+            font-size: 1.5rem;
+            color: var(--accent-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member span {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        
+        /*==================== LOCALIZAÇÃO E CONTATO ====================*/
+        #contact {
+            background-color: var(--bg-card);
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .contact-info h3 {
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info .social-links a {
+            font-size: 1.8rem;
+            margin-right: 20px;
+            color: var(--text-muted);
+            transition: color var(--transition-speed);
+        }
+        
+        .contact-info .social-links a:hover {
+            color: var(--accent-secondary);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--shadow-dark);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /*==================== RODAPÉ ====================*/
+        .main-footer {
+            background-color: #110c08;
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-socials {
+            margin-bottom: 2rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color var(--transition-speed);
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .main-footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /*==================== ANIMAÇÕES JS VISIBILIDADE ====================*/
+        .section, .menu-item, .blog-post, .team-member, .about-content, .origin-card, .testimonial-card, .contact-grid {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .section.is-visible, .menu-item.is-visible, .blog-post.is-visible, .team-member.is-visible, .about-content.is-visible, .origin-card.is-visible, .testimonial-card.is-visible, .contact-grid.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /*==================== RESPONSIVIDADE ====================*/
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            h2.section-title {
+                font-size: 2.8rem;
+                margin-bottom: 4rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .about-image img {
+                height: 400px;
+                transform: rotate(0deg);
+            }
+            .about-text {
+                text-align: center;
+            }
+            .about-text h3 {
+                font-size: 2rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-info {
+                text-align: center;
+            }
+            .map-container {
+                height: 300px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            h2.section-title {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+            .menu-item, .origin-card, .testimonial-card {
+                padding: 1.5rem;
+            }
+            .blog-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="#" class="logo">Blah Cafeteria e Sorveteria</a>
+            <nav class="nav-links">
+                <a href="#about">Sobre</a>
+                <a href="#menu">Menu</a>
+                <a href="#origin">Ingredientes</a>
+                <a href="#testimonials">Opiniões</a>
+                <a href="#blog">Blog</a>
+                <a href="#team">Equipe</a>
+                <a href="#contact">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="fade-in">Blah: Onde o Café e o Sorvete se Encontram</h1>
+                <p class="fade-in" style="transition-delay: 0.3s;">Venha experimentar sabores que aquecem e refrescam a alma.</p>
+                <a href="#menu" class="button fade-in" style="transition-delay: 0.6s;">Nosso Menu</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1542491125-9610f443b749?q=80&w=1887&auto=format&fit=crop" alt="Barista preparando um café">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">Nossa História</h2>
+                    <p>Na Blah, acreditamos que a vida é feita de momentos simples e deliciosos. Por isso, unimos a paixão pelo café artesanal com a arte de criar sorvetes caseiros. Cada produto é feito com ingredientes frescos e um toque de carinho, garantindo uma experiência única para o seu paladar.</p>
+                    <p>Aqui, você pode saborear um expresso perfeito ou se deliciar com uma bola de sorvete de pistache, tudo no mesmo lugar. Nosso ambiente acolhedor foi pensado para ser o seu refúgio, um ponto de encontro para amigos e famílias que buscam qualidade e alegria.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="section">
+            <div class="container">
+                <h2 class="section-title">Nossa Seleção de Delícias</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1517431114251-24b52504820a?q=80&w=1964&auto=format&fit=crop" alt="Expresso">
+                        <h3>Expresso Intenso</h3>
+                        <p>O clássico que aquece a alma, preparado com grãos especiais.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1594951460592-3a5f3e9b0b4b?q=80&w=1964&auto=format&fit=crop" alt="Sorvete de Pistache">
+                        <h3>Sorvete de Pistache</h3>
+                        <p>Nosso sorvete artesanal, feito com pistaches de verdade.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1512403673322-a9b0c74146a8?q=80&w=1974&auto=format&fit=crop" alt="Bolo de Cenoura">
+                        <h3>Bolo de Cenoura com Cobertura</h3>
+                        <p>Uma fatia generosa do nosso bolo caseiro, ideal para acompanhar um café.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1597871630112-70b925b682b1?q=80&w=1974&auto=format&fit=crop" alt="Sorvete de Chocolate">
+                        <h3>Sorvete de Chocolate Belga</h3>
+                        <p>O sabor intenso e cremoso que derrete na boca.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1571403061695-17796d1947e4?q=80&w=1974&auto=format&fit=crop" alt="Brownie com Sorvete">
+                        <h3>Brownie com Sorvete</h3>
+                        <p>A combinação perfeita de quente e frio para os amantes de doce.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1522203102375-132d7dd93f45?q=80&w=1974&auto=format&fit=crop" alt="Cappuccino">
+                        <h3>Cappuccino Gelado</h3>
+                        <p>A cremosidade do cappuccino em uma versão refrescante e irresistível.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="origin" class="section">
+            <div class="container">
+                <h2 class="section-title">Nossos Ingredientes Especiais</h2>
+                <div class="origin-grid">
+                    <div class="origin-card">
+                        <h3>Grãos Selecionados</h3>
+                        <p>Utilizamos apenas grãos 100% arábica de fazendas familiares, garantindo um café de sabor e aroma incomparáveis.</p>
+                    </div>
+                    <div class="origin-card">
+                        <h3>Frutas Frescas</h3>
+                        <p>Nossos sorvetes de frutas são feitos com ingredientes da estação, colhidos e preparados diariamente.</p>
+                    </div>
+                    <div class="origin-card">
+                        <h3>Cacau Puro</h3>
+                        <p>Para o nosso sorvete e chocolate quente, usamos cacau belga, que proporciona um sabor rico e aveludado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title">O Que Dizem de Nós</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>"Finalmente um lugar que tem um sorvete de qualidade e um café perfeito. A Blah virou meu ponto de encontro favorito!"</p>
+                        <p class="testimonial-author">Ana Castro<span>Amante de café e sorvete</span></p>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>"O brownie com sorvete de pistache é simplesmente espetacular. Uma experiência de sabores que vale cada centavo."</p>
+                        <p class="testimonial-author">Ricardo Gomes<span>Cliente assíduo</span></p>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>"Adorei o ambiente acolhedor. Dá pra passar horas conversando e saboreando as delícias do menu. Recomendo de olhos fechados."</p>
+                        <p class="testimonial-author">Sofia Mendes<span>Crítica de doces</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="section">
+            <div class="container">
+                <h2 class="section-title">Últimos Artigos</h2>
+                <div class="blog-grid">
+                    <article class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1563851509151-50e4130c0422?q=80&w=1974&auto=format&fit=crop" alt="A História do Sorvete">
+                        <div class="blog-content">
+                            <h4>A História Fascinante do Sorvete</h4>
+                            <p>Descubra como o sorvete evoluiu de um luxo para a sobremesa favorita do mundo.</p>
+                        </div>
+                    </article>
+                    <article class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1550995663-8a391515239a?q=80&w=2070&auto=format&fit=crop" alt="Harmonização de Café">
+                        <div class="blog-content">
+                            <h4>Harmonizando Sabores: Café e Sorvete</h4>
+                            <p>Um guia completo para combinar as notas do café com a doçura dos nossos sorvetes.</p>
+                        </div>
+                    </article>
+                    <article class="blog-post">
+                        <img src="https://images.unsplash.com/photo-1542491125-9610f443b749?q=80&w=1887&auto=format&fit=crop" alt="Técnicas de Barista">
+                        <div class="blog-content">
+                            <h4>De Barista a Mestre Sorveteiro</h4>
+                            <p>Conheça os segredos por trás de nossas bebidas e a arte de criar sorvetes cremosos.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="section">
+            <div class="container">
+                <h2 class="section-title">Nossa Equipe</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1542491125-9610f443b749?q=80&w=1887&auto=format&fit=crop" alt="Barista Chefe">
+                        <h4>João Silva</h4>
+                        <span>Barista Chefe</span>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1518173439493-277573f0808a?q=80&w=1887&auto=format&fit=crop" alt="Chefe de Sorveteria">
+                        <h4>Maria Oliveira</h4>
+                        <span>Mestre Sorveteira</span>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1629858739665-27a3a8b2f961?q=80&w=1887&auto=format&fit=crop" alt="Chefe de Confeitaria">
+                        <h4>Ana Souza</h4>
+                        <span>Confeiteira</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Fale Conosco</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Localização</h3>
+                        <p>Rua da Alegria, 456 - Bairro Central<br>Qualquer Cidade, BR - CEP: 00000-000</p>
+                        <p>Telefone: (00) 99999-9999<br>Email: contato@blah.com</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.8860431320364!2d-46.63412588497645!3d-23.539308684666574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5957d19d2b27%3A0x8673a557b44569e5!2sRua%20das%20Flores%2C%20123%20-%20Centro%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001000-000!5e0!3m2!1spt-BR!4v1625945826978!5m2!1spt-BR" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="container">
+                <a href="#" class="logo footer-logo">Blah Cafeteria e Sorveteria</a>
+                <p>© 2025 Blah Cafeteria e Sorveteria. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        /*
+        ==========================================================
+        CÓDIGO JAVASCRIPT - Animações e Interatividade
+        ==========================================================
+        */
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Intercepta a rolagem para aplicar classes de visibilidade
+            const sections = document.querySelectorAll('.section, .about-content, .menu-item, .blog-post, .team-member, .origin-card, .testimonial-card, .contact-grid');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Animação de rolagem suave para os links do menu
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
